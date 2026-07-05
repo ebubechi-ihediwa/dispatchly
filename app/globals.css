@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #151515;
+  color: #f5f5f4;
+}
+
+@layer components {
+  /* Uppercase eyebrow / label pill */
+  .dispatch-label {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-accent;
+  }
+
+  .dispatch-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-accent;
+  }
+
+  /* Card */
+  .dispatch-card {
+    @apply bg-[#1c1c1c] border border-white/10 rounded-xl transition-colors duration-300 hover:border-accent/40;
+  }
+
+  /* Buttons */
+  .dispatch-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-accent text-white font-bold uppercase tracking-wide text-sm
+      skew-x-[-8deg] hover:bg-[#ff7440] transition-colors duration-200 shadow-[0_0_0_1px_rgba(255,91,31,0.4)];
+  }
+
+  .dispatch-btn-primary > * {
+    @apply skew-x-[8deg];
+  }
+
+  .dispatch-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-white/25 text-white font-bold uppercase tracking-wide text-sm
+      skew-x-[-8deg] hover:border-accent hover:text-accent transition-colors duration-200;
+  }
+
+  .dispatch-btn-outline > * {
+    @apply skew-x-[8deg];
+  }
+
+  /* Section background treatments */
+  .dispatch-page-bg {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 91, 31, 0.12), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(255, 91, 31, 0.08), transparent 40%),
+      #151515;
+  }
+
+  .dispatch-section-alt {
+    @apply bg-[#181818];
+  }
+
+  /* Angled section divider */
+  .dispatch-angle-top {
+    clip-path: polygon(0 3%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .dispatch-angle-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
+  }
+
+  .dispatch-stat {
+    @apply text-3xl md:text-4xl font-black text-white tracking-tight;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-shadow-accent {
+    text-shadow: 0 0 24px rgba(255, 91, 31, 0.35);
+  }
+}
